@@ -1,0 +1,18 @@
+function tBlobs(blobs) {
+    if (Array.isArray(blobs)) {
+        return blobs.map((blob) => tBlob(blob));
+    }
+    else {
+        return [tBlob(blobs)];
+    }
+}
+function tBlob(blob) {
+    if (typeof blob === 'object' && blob !== null) {
+        return blob;
+    }
+    throw new Error(`Could not parse input as Blob. Unsupported blob type: ${typeof blob}`);
+}
+function tImageBlob(blob) {
+    const transformedBlob = tBlob(blob);
+    if (transformedBlob.mimeType &&
+        transformedBlob.mimeType.st

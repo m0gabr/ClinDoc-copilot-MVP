@@ -1,0 +1,12 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '--build-arg'
+      - 'NEXT_PUBLIC_GEMINI_API_KEY=${_GEMINI_KEY}'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/clinical-copilot'
+      - '.'
+
+images:
+  - 'gcr.io/$PROJECT_ID/clinical-copilot'

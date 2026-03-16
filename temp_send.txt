@@ -1,0 +1,17 @@
+s to the live API:
+      `sendClientContent` and `sendRealtimeInput`.
+  
+      `sendClientContent` messages are added to the model context **in order**.
+      Having a conversation using `sendClientContent` messages is roughly
+      equivalent to using the `Chat.sendMessageStream`, except that the state of
+      the `chat` history is stored on the API server instead of locally.
+  
+      Because of `sendClientContent`'s order guarantee, the model cannot respons
+      as quickly to `sendClientContent` messages as to `sendRealtimeInput`
+      messages. This makes the biggest difference when sending objects that have
+      significant preprocessing time (typically images).
+  
+      The `sendClientContent` message sends a `Content[]`
+      which has more options than the `Blob` sent by `sendRealtimeInput`.
+  
+      So the main use-cases for `s

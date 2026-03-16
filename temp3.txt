@@ -1,0 +1,56 @@
+    * Called when the websocket connection is established.
+     */
+    onopen?: (() => void) | null;
+    /**
+     * Called when a message is received from the server.
+     */
+    onmessage: (e: LiveServerMessage) => void;
+    /**
+     * Called when an error occurs.
+     */
+    onerror?: ((e: ErrorEvent) => void) | null;
+    /**
+     * Called when the websocket connection is closed.
+     */
+    onclose?: ((e: CloseEvent) => void) | null;
+}
+
+/** Incremental update of the current conversation delivered from the client.
+
+ All the content here will unconditionally be appended to the conversation
+ history and used as part of the prompt to the model to generate content.
+
+ A message here will interrupt any current model generation. */
+export declare interface LiveClientContent {
+    /** The content appended to the current conversation with the model.
+
+     For single-turn queries, this is a single instance. For multi-turn
+     queries, this is a repeated field that contains conversation history and
+     latest request.
+     */
+    turns?: Content[];
+    /** If true, indicates that the server content generation should start with
+     the currently accumulated prompt. Otherwise, the server will await
+     additional messages before starting generation. */
+    turnComplete?: boolean;
+}
+
+/** Messages sent by the client in the API call. */
+export declare interface LiveClientMessage {
+    /** Message to be sent by the system when connecting to the API. SDK users should not send this message. */
+    setup?: LiveClientSetup;
+    /** Incremental update of the current conversation delivered from the client. */
+    clientContent?: LiveClientContent;
+    /** User input that is sent in real time. */
+    realtimeInput?: LiveClientRealtimeInput;
+    /** Response to a `ToolCallMessage` received from the server. */
+    toolResponse?: LiveClientToolResponse;
+}
+
+/** User input that is sent in real time.
+
+ This is different from `LiveClientContent` in a few ways:
+
+ - Can be sent continuously without interruption to model generation.
+ - If there is a need to mix data interleaved across the
+ `LiveClientContent` and the `LiveClientRealtim
